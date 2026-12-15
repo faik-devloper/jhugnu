@@ -1,4 +1,5 @@
 import { Character } from '../types/game';
+import { normalizeBaseAssetUrl, withBase } from './assets';
 
 const DB_NAME = 'jugnu_udaan_db';
 const DB_VERSION = 1;
@@ -11,21 +12,21 @@ export const STARTER_CHARACTERS: Character[] = [
   {
     id: 'starter-1',
     name: 'Kaif',
-    photoUrl: '/assets/aistudio/image_6d2d1021.png',
+    photoUrl: withBase('assets/aistudio/image_6d2d1021.png'),
     createdAt: 1,
     isDefault: true,
   },
   {
     id: 'starter-2',
     name: 'Ayaan',
-    photoUrl: '/assets/aistudio/image_212588cb.png',
+    photoUrl: withBase('assets/aistudio/image_212588cb.png'),
     createdAt: 2,
     isDefault: true,
   },
   {
     id: 'starter-3',
     name: 'Zaid',
-    photoUrl: '/assets/aistudio/image_22827b6f.png',
+    photoUrl: withBase('assets/aistudio/image_22827b6f.png'),
     createdAt: 3,
     isDefault: true,
   },
@@ -120,7 +121,10 @@ export async function loadCharacters(): Promise<Character[]> {
   }
 
   if (stored.length > 0) {
-    return stored;
+    return stored.map((ch) => ({
+      ...ch,
+      photoUrl: normalizeBaseAssetUrl(ch.photoUrl),
+    }));
   }
 
   let alreadySeeded = false;

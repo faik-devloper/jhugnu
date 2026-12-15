@@ -4,8 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  const base =
+    command === 'build' ? (process.env.VITE_BASE_PATH || '/diwaker/') : '/';
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),

@@ -1,3 +1,5 @@
+import { withBase } from '../utils/assets';
+
 export interface ToneOptions {
   type?: OscillatorType;
   vol?: number;
@@ -5,13 +7,19 @@ export interface ToneOptions {
   to?: number;
 }
 
-export const CUSTOM_MUSIC_SRC = '/audio/background-music.mp3';
-export const HIT_SFX_SRC = '/audio/hit.mp3';
+export const CUSTOM_MUSIC_SRC = withBase('audio/background-music.mp3');
+export const HIT_SFX_SRC = withBase('audio/hit.mp3');
 
 export const GAME_OVER_MEME_SRCS = [
-  '/assets/aistudio/MKB_Aag_Amitabh_Bachchan_Meme_Audio__Download_Link_In_Comments___-_Meme_Templates_Pro_0ec4dc8e.mp3',
-  '/assets/aistudio/El_Risitas_Laugh_Meme_template__5__Sec__-_Cyber_Trend_15640c82.mp3',
-  '/assets/aistudio/Chicken_on_tree_screaming_viral_sound_effect__Meme_sound_-_Shaashy_Sound_Effects_1ce198aa.mp3',
+  withBase(
+    'assets/aistudio/MKB_Aag_Amitabh_Bachchan_Meme_Audio__Download_Link_In_Comments___-_Meme_Templates_Pro_0ec4dc8e.mp3',
+  ),
+  withBase(
+    'assets/aistudio/El_Risitas_Laugh_Meme_template__5__Sec__-_Cyber_Trend_15640c82.mp3',
+  ),
+  withBase(
+    'assets/aistudio/Chicken_on_tree_screaming_viral_sound_effect__Meme_sound_-_Shaashy_Sound_Effects_1ce198aa.mp3',
+  ),
 ] as const;
 
 export const GAME_OVER_MEME_INDEX_KEY = 'jugnu_udaan_game_over_meme_index';
