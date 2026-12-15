@@ -40,6 +40,8 @@ jobs:
       - name: Verify production build output
         run: |
           test -f dist/index.html
+          test -f dist/manifest.webmanifest
+          test -f dist/sw.js
           if grep -q "/src/main.tsx" dist/index.html; then
             echo "Error: dist/index.html still references /src/main.tsx"
             exit 1

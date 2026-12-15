@@ -13,7 +13,7 @@ export default defineConfig(({command}) => {
         ? rawBase === '/'
           ? '/'
           : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`
-        : '/diwaker/'
+        : '/jhugnu/'
       : '/';
 
   return {

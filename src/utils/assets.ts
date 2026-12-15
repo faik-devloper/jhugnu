@@ -9,8 +9,9 @@ export function normalizeBaseAssetUrl(url: string): string {
   if (!url || url.startsWith('data:') || url.startsWith('blob:') || /^https?:\/\//i.test(url)) {
     return url;
   }
-  if (url.startsWith('/assets/') || url.startsWith('/audio/')) {
-    return withBase(url);
+  const match = url.match(/(?:^|\/)(assets\/aistudio\/.+|audio\/.+)$/);
+  if (match) {
+    return withBase(match[1]);
   }
   return url;
 }
