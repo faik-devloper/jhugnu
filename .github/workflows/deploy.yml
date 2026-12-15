@@ -33,8 +33,16 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_BASE_PATH: ${{ github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}/', github.event.repository.name) }}
         run: npm run build
+
+      - name: Verify production build output
+        run: |
+          test -f dist/index.html
+          if grep -q "/src/main.tsx" dist/index.html; then
+            echo "Error: dist/index.html still references /src/main.tsx"
+            exit 1
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

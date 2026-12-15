@@ -5,17 +5,23 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(({command}) => {
+  const rawBase = process.env.VITE_BASE_PATH;
   const base =
-    command === 'build' ? (process.env.VITE_BASE_PATH || '/diwaker/') : '/';
+    command === 'build'
+      ? rawBase
+        ? rawBase === '/'
+          ? '/'
+          : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`
+        : '/diwaker/'
+      : '/';
 
   return {
     base,
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ and stamps dist/sw.js with a unique build ID
+      // so every deployment invalidates stale caches.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -28,6 +34,12 @@ export default defineConfig(({command}) => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          const swPath = path.resolve(distDir, 'sw.js');
+          if (fs.existsSync(swPath)) {
+            const content = fs.readFileSync(swPath, 'utf8');
+            fs.writeFileSync(swPath, content.replace('__BUILD_ID__', String(Date.now())), 'utf8');
           }
         },
       },
