@@ -1,0 +1,6 @@
+{
+  "name": "Jugnu Udaan",
+  "description": "Tap or press Space to guide the glowing firefly through a moonlit bamboo forest in Jugnu Udaan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
