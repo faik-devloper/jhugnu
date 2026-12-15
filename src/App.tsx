@@ -3,6 +3,7 @@ import { Home, Music, Pause, Play, RotateCcw, Sparkles, Users, Volume2, VolumeX 
 import { CharacterAvatar } from './components/CharacterAvatar';
 import { CharacterSelectScreen } from './components/CharacterSelectScreen';
 import { GameOverModal } from './components/GameOverModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { JugnuGameEngine } from './game/engine';
 import { SoundEngine } from './game/sound';
@@ -679,6 +680,8 @@ export default function App() {
           )}
         </>
       )}
+
+      <OfflineIndicator />
     </main>
   );
 }

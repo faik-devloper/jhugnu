@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Music, Play, Sparkles, Users, Volume2, VolumeX } from 'lucide-react';
 import { Character, DifficultyMode } from '../types/game';
 import { CharacterAvatar } from './CharacterAvatar';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface WelcomeScreenProps {
   selectedCharacter: Character | null;
@@ -48,29 +49,32 @@ export function WelcomeScreen({
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-md max-h-[94dvh] overflow-y-auto rounded-3xl border border-white/15 bg-[#0a1029]/78 backdrop-blur-md p-5 sm:p-7 text-[#f4efc9] shadow-2xl"
       >
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-sm font-medium text-[#c5d0f5] tabular-nums">
             Best Score: <span className="font-bold text-[#ffcf4a]">{bestScore}</span>
           </div>
-          <button
-            type="button"
-            onClick={onToggleMute}
-            aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-            aria-pressed={!muted}
-            className="min-h-[44px] px-3.5 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 text-xs font-semibold text-[#f4efc9] whitespace-nowrap shrink-0 transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffcf4a] cursor-pointer"
-          >
-            {muted ? (
-              <>
-                <VolumeX className="w-4 h-4 text-[#c5d0f5]" aria-hidden="true" />
-                <span>Sound Off</span>
-              </>
-            ) : (
-              <>
-                <Volume2 className="w-4 h-4 text-[#e7ff7a]" aria-hidden="true" />
-                <span>Sound On</span>
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <PWAInstallButton />
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+              aria-pressed={!muted}
+              className="min-h-[44px] px-3.5 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 text-xs font-semibold text-[#f4efc9] whitespace-nowrap shrink-0 transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffcf4a] cursor-pointer"
+            >
+              {muted ? (
+                <>
+                  <VolumeX className="w-4 h-4 text-[#c5d0f5]" aria-hidden="true" />
+                  <span>Sound Off</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-4 h-4 text-[#e7ff7a]" aria-hidden="true" />
+                  <span>Sound On</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         <div className="mt-4 text-center">

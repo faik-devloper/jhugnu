@@ -1,28 +1,16 @@
-import {createRoot} from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    const base = import.meta.env.BASE_URL || '/';
-    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-
-    if (import.meta.env.PROD) {
-      const swUrl = `${normalizedBase}sw.js`;
-      navigator.serviceWorker
-        .register(swUrl, {scope: normalizedBase, updateViaCache: 'none'})
-        .then((registration) => registration.update())
-        .catch(() => {
-          // Ignore service worker registration errors
-        });
-    } else {
-      navigator.serviceWorker
-        .getRegistrations()
-        .then((registrations) => Promise.all(registrations.map((reg) => reg.unregister())))
-        .catch(() => {
-          // Ignore
-        });
-    }
+  registerSW({
+    immediate: true,
+    onRegisteredSW(_swUrl, registration) {
+      if (registration) {
+        void registration.update();
+      }
+    },
   });
 }
 
