@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Home, RotateCcw, Users } from 'lucide-react';
 import { Character, DifficultyMode } from '../types/game';
 import { CharacterAvatar } from './CharacterAvatar';
+import { StudioCredit } from './StudioCredit';
 
 interface GameOverModalProps {
   score: number;
@@ -127,6 +128,8 @@ export function GameOverModal({
             </button>
           </div>
         </div>
+
+        <StudioCredit compact />
       </motion.section>
     </div>
   );

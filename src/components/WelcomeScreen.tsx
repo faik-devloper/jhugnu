@@ -3,6 +3,7 @@ import { Music, Play, Sparkles, Users, Volume2, VolumeX } from 'lucide-react';
 import { Character, DifficultyMode } from '../types/game';
 import { CharacterAvatar } from './CharacterAvatar';
 import { PWAInstallButton } from './PWAInstallButton';
+import { StudioCredit } from './StudioCredit';
 
 interface WelcomeScreenProps {
   selectedCharacter: Character | null;
@@ -212,6 +213,8 @@ export function WelcomeScreen({
         <p className="mt-3.5 text-center text-xs text-[#9fb0e0]">
           Desktop: Space / Arrow Up / Arrow Down · Mobile: Tap to Fly
         </p>
+
+        <StudioCredit />
       </motion.section>
     </div>
   );
