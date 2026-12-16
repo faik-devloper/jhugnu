@@ -48,7 +48,7 @@ export function WelcomeScreen({
         initial={{ opacity: 0, y: 14, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-md max-h-[94dvh] overflow-y-auto rounded-3xl border border-white/15 bg-[#0a1029]/78 backdrop-blur-md p-5 sm:p-7 text-[#f4efc9] shadow-2xl"
+        className="w-full max-w-md max-h-[94dvh] overflow-y-auto rounded-3xl border border-white/15 bg-[#0a1029]/78 backdrop-blur-md p-4 sm:p-6 text-[#f4efc9] shadow-2xl"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-sm font-medium text-[#c5d0f5] tabular-nums">
@@ -78,7 +78,7 @@ export function WelcomeScreen({
           </div>
         </div>
 
-        <div className="mt-4 text-center">
+        <div className="mt-3 text-center">
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#f4efc9] text-balance">
             JUGNU UDAAN
           </h1>
@@ -88,7 +88,7 @@ export function WelcomeScreen({
         </div>
 
         {selectedCharacter ? (
-          <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-3">
+          <div className="mt-3 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-2.5 sm:p-3">
             <div className="flex items-center gap-3 min-w-0">
               <CharacterAvatar
                 photoUrl={selectedCharacter.photoUrl}
@@ -113,12 +113,12 @@ export function WelcomeScreen({
             </button>
           </div>
         ) : (
-          <div className="mt-4 rounded-2xl border border-amber-400/25 bg-amber-400/10 p-3.5 text-center text-sm text-[#f4efc9]">
+          <div className="mt-3 rounded-2xl border border-amber-400/25 bg-amber-400/10 p-3 text-center text-sm text-[#f4efc9]">
             Add a photo character to start flying.
           </div>
         )}
 
-        <div className="mt-4 rounded-2xl border border-white/10 bg-white/4 p-3">
+        <div className="mt-3 rounded-2xl border border-white/10 bg-white/4 p-2.5 sm:p-3">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-xs font-semibold text-[#c5d0f5]">Difficulty</span>
             <span className="text-[11px] text-[#9fb0e0]">{activeHint}</span>
@@ -146,11 +146,11 @@ export function WelcomeScreen({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2.5">
+        <div className="mt-3 flex flex-col gap-2">
           <button
             type="button"
             onClick={selectedCharacter ? onPlayNow : onOpenCharacters}
-            className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#d6ff4d] to-[#ffcf4a] px-6 py-3 text-base font-bold text-[#091026] shadow-[0_8px_24px_rgba(214,255,77,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffcf4a] cursor-pointer whitespace-nowrap"
+            className="min-h-[46px] w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#d6ff4d] to-[#ffcf4a] px-6 py-2.5 text-base font-bold text-[#091026] shadow-[0_8px_24px_rgba(214,255,77,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffcf4a] cursor-pointer whitespace-nowrap"
           >
             <Play className="w-5 h-5 fill-current" aria-hidden="true" />
             <span>{selectedCharacter ? 'Play Now' : 'Choose Character'}</span>
@@ -159,14 +159,14 @@ export function WelcomeScreen({
           <button
             type="button"
             onClick={onOpenCharacters}
-            className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/6 px-5 py-2.5 text-sm font-semibold text-[#f4efc9] transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffcf4a] cursor-pointer whitespace-nowrap"
+            className="min-h-[42px] w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/6 px-5 py-2 text-sm font-semibold text-[#f4efc9] transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffcf4a] cursor-pointer whitespace-nowrap"
           >
             <Users className="w-4 h-4" aria-hidden="true" />
             <span>Choose Character</span>
           </button>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-white/4 p-3">
+        <div className="mt-3 grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-white/4 p-2.5 sm:p-3">
           <label className="flex flex-col gap-1.5 text-xs text-[#c5d0f5]">
             <span className="flex items-center justify-between gap-1">
               <span className="inline-flex items-center gap-1.5 font-medium">
@@ -210,7 +210,7 @@ export function WelcomeScreen({
           </label>
         </div>
 
-        <p className="mt-3.5 text-center text-xs text-[#9fb0e0]">
+        <p className="mt-2.5 text-center text-xs text-[#9fb0e0]">
           Desktop: Space / Arrow Up / Arrow Down · Mobile: Tap to Fly
         </p>
 
